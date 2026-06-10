@@ -111,16 +111,18 @@ body {
 
 .pane {
   flex: 1;
-  overflow: auto;
+  overflow: hidden;
   position: relative;
 }
 
 .pane-editor {
   border-right: 1px solid var(--border);
+  overflow: hidden;
 }
 
 .pane-preview {
   background: var(--preview-bg);
+  overflow: auto;
 }
 
 .pane-full {

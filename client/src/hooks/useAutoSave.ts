@@ -1,27 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { saveDraft, loadDraft, createVersion, loadVersions, type VersionRecord } from '../utils/storage';
+import { saveDraft, createVersion, loadVersions, type VersionRecord } from '../utils/storage';
 
 export function useAutoSave(
   content: string,
-  setContent: (c: string) => void,
   setVersions: (v: VersionRecord[]) => void
 ) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const initializedRef = useRef(false);
 
+  // Auto-save draft to localStorage with debounce
   useEffect(() => {
-    if (!initializedRef.current) {
-      const draft = loadDraft();
-      if (draft) {
-        setContent(draft);
-      }
-      setVersions(loadVersions());
-      initializedRef.current = true;
-    }
-  }, [setContent, setVersions]);
-
-  useEffect(() => {
-    if (!initializedRef.current) return;
     if (timerRef.current) {
       clearTimeout(timerRef.current);
     }

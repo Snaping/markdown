@@ -40,7 +40,7 @@ export function useGist() {
           headers.Authorization = `token ${token}`;
         }
 
-        const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers });
+        const res = await fetch(`/gist/gists/${gistId}`, { headers });
         if (!res.ok) {
           throw new Error(`Failed to fetch gist: ${res.statusText}`);
         }
@@ -87,8 +87,8 @@ export function useGist() {
 
         const method = gistId ? 'PATCH' : 'POST';
         const url = gistId
-          ? `https://api.github.com/gists/${gistId}`
-          : 'https://api.github.com/gists';
+          ? `/gist/gists/${gistId}`
+          : '/gist/gists';
 
         const res = await fetch(url, {
           method,

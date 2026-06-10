@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(node -e \"const pkg = require\\(''./package.json''\\); const deps = {...pkg.dependencies, ...pkg.devDependencies}; const missing = [''@codemirror/commands'',''@codemirror/language'',''@codemirror/theme-one-dark''].filter\\(p => !deps[p]\\); console.log\\(''Missing from package.json:'', missing\\);\")",
+      "Bash(node -e \"const pkg = require\\(''./node_modules/@uiw/react-codemirror/package.json''\\); console.log\\(JSON.stringify\\(Object.keys\\(pkg.peerDependencies || {}\\), null, 2\\)\\);\")",
+      "Bash(node -e \"const pkg = require\\(''./package.json''\\); const deps = {...pkg.dependencies, ...pkg.devDependencies}; [''@codemirror/commands'',''@codemirror/language'',''@codemirror/theme-one-dark''].forEach\\(p => console.log\\(p, '':'', deps[p] ? ''LISTED'' : ''MISSING''\\)\\);\")",
+      "Bash(npm install:*)",
+      "Bash(npx concurrently:*)",
+      "Bash(timeout 8)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 5; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/b5viip4p7.output'\" 2>&1)",
+      "Bash(npx tsx:*)",
+      "WebFetch(domain:localhost)",
+      "Bash(powershell -Command \"Invoke-WebRequest -Uri 'http://localhost:3000' -UseBasicParsing | Select-Object -ExpandProperty Content\" 2>&1)",
+      "Bash(powershell -Command \"Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/bpsraptg3.output' -Tail 5\" 2>&1)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/bsk5rp7i5.output'\" 2>&1)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/boeqjztng.output'\" 2>&1)",
+      "Bash(node scripts/dev.js)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/bt20byc1y.output'\" 2>&1)",
+      "Bash(where cmd.exe)",
+      "Bash(where npx:*)",
+      "Bash(where node:*)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/b6zksvgc9.output'\" 2>&1)",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Get-Content 'C:/Users/HUAWEI/AppData/Local/Temp/claude/D--WorkSpace-Agent-MultiSoloSpace-68-markdown/89dd17a9-b7b2-4daf-a7a1-d4d4acb992ae/tasks/brwyfapnq.output'\" 2>&1)",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }\" 2>&1)",
+      "Bash(powershell -Command \"Get-Process -Name node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\" 2>&1)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000/src/main.tsx)",
+      "Bash(curl -s http://localhost:3000/src/App.tsx)",
+      "Bash(curl -s http://localhost:3000/src/hooks/useCollaboration.ts)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(''''version:'''', d.get\\(''''version''''\\)\\); print\\(''''exports:'''', json.dumps\\(d.get\\(''''exports'''', {}\\), indent=2\\)\\)\")",
+      "Bash(curl -s http://localhost:3000/)"
+    ]
+  }
+}

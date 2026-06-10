@@ -5,11 +5,11 @@ import { loadDraft } from '../utils/storage';
 
 const WS_URL = 'ws://localhost:3001';
 const CURSOR_COLORS = [
-  'var(--cursor-user-1)',
-  'var(--cursor-user-2)',
-  'var(--cursor-user-3)',
-  'var(--cursor-user-4)',
-  'var(--cursor-user-5)',
+  '#f38ba8',
+  '#89b4fa',
+  '#a6e3a1',
+  '#f9e2af',
+  '#cba6f7',
 ];
 
 export interface RemoteCursor {
@@ -33,6 +33,7 @@ export function useCollaboration(roomName: string, userName: string) {
   const awarenessRef = useRef<any>(null);
 
   const [connected, setConnected] = useState(false);
+  const [ready, setReady] = useState(false);
   const [remoteCursors, setRemoteCursors] = useState<RemoteCursor[]>([]);
   const [remoteUsers, setRemoteUsers] = useState<RemoteUser[]>([]);
   const [syncedContent, setSyncedContent] = useState<string>('');
@@ -52,6 +53,9 @@ export function useCollaboration(roomName: string, userName: string) {
     const awareness = provider.awareness;
     awarenessRef.current = awareness;
 
+    // Force re-render so components receive the populated refs
+    setReady(true);
+
     const userColor = userColorRef.current;
     awareness.setLocalState({
       user: {
@@ -63,13 +67,6 @@ export function useCollaboration(roomName: string, userName: string) {
 
     provider.on('status', (event: { status: string }) => {
       setConnected(event.status === 'connected');
-      if (event.status === 'connected' && ytext.toString() === '') {
-        const draft = loadDraft();
-        if (draft && draft !== '# Welcome to Markdown Collab Editor\n\nStart typing to collaborate in real-time!\n') {
-          ytext.delete(0, ytext.length);
-          ytext.insert(0, draft);
-        }
-      }
     });
 
     const handleUpdate = () => {
@@ -77,6 +74,19 @@ export function useCollaboration(roomName: string, userName: string) {
     };
 
     ytext.observe(handleUpdate);
+
+    // Wait for initial sync with server before inserting local draft.
+    // This prevents duplication when the server already has document content.
+    provider.once('sync', () => {
+      if (ytext.length === 0) {
+        const draft = loadDraft();
+        if (draft) {
+          ytext.insert(0, draft);
+        }
+      }
+      // Always update syncedContent after sync completes
+      setSyncedContent(ytext.toString());
+    });
 
     const handleAwareness = () => {
       const states = awareness.getStates();
@@ -114,8 +124,10 @@ export function useCollaboration(roomName: string, userName: string) {
     return () => {
       ytext.unobserve(handleUpdate);
       awareness.off('change', handleAwareness);
+      awareness.setLocalState(null);
       provider.disconnect();
       ydoc.destroy();
+      setReady(false);
     };
   }, [roomName, userName]);
 
@@ -142,6 +154,7 @@ export function useCollaboration(roomName: string, userName: string) {
 
   return {
     connected,
+    ready,
     syncedContent,
     remoteCursors,
     remoteUsers,

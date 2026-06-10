@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useCollaboration } from './hooks/useCollaboration';
 import { useAutoSave } from './hooks/useAutoSave';
 import { useGist } from './hooks/useGist';
@@ -33,19 +33,22 @@ export default function App() {
 
   const {
     connected,
+    ready,
     syncedContent,
-    remoteCursors,
     remoteUsers,
     ytext,
     awareness,
     syncContent,
   } = useCollaboration(roomName, userName);
 
-  const [_content, setContent] = useState(syncedContent);
-
-  const { saveVersion } = useAutoSave(syncedContent, setContent, setVersions);
+  const { saveVersion } = useAutoSave(syncedContent, setVersions);
 
   const gist = useGist();
+
+  // Load versions on mount
+  useEffect(() => {
+    setVersions(loadVersions());
+  }, []);
 
   const showToast = useCallback((message: string, type: 'success' | 'error' | 'info' = 'success') => {
     setToast({ message, type });
@@ -134,11 +137,12 @@ export default function App() {
             viewMode === 'preview' ? 'pane-hidden' : viewMode === 'edit' ? 'pane-full' : ''
           }`}
         >
-          <Editor
-            ytext={ytext.current}
-            awareness={awareness.current}
-            remoteCursors={remoteCursors}
-          />
+          {ready && (
+            <Editor
+              ytext={ytext.current!}
+              awareness={awareness.current!}
+            />
+          )}
         </div>
         <div
           className={`pane pane-preview ${

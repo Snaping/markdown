@@ -6,10 +6,6 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/ws': {
-        target: 'ws://localhost:3001',
-        ws: true,
-      },
       '/gist': {
         target: 'https://api.github.com',
         changeOrigin: true,
